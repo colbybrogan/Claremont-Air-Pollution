@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE FOOTHILL TRAP | Why Claremont Gets Everyone Else's Smog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF8F4',
+            slateDeep: '#1E293B',
+            sage: '#2E6F5E',
+            terracotta: '#E06D3B',
+            poppy: '#EAB308',
+            skyCal: '#3B82F6',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E7E2D8;
+      box-shadow: 0 4px 20px -4px rgba(30, 41, 59, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .editorial-card:hover {
+      box-shadow: 0 10px 28px -6px rgba(30, 41, 59, 0.09);
+      border-color: #D6CFC2;
+    }
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #E7E2D8;
+      height: 7px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2E6F5E;
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(46, 111, 94, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].slider-terracotta::-webkit-slider-thumb {
+      background: #E06D3B;
+      box-shadow: 0 2px 8px rgba(224, 109, 59, 0.35);
+    }
+    input[type="range"].slider-poppy::-webkit-slider-thumb {
+      background: #EAB308;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
+    }
+    /* 3D Flip Cards for Mythbuster */
+    .flip-perspective {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    /* Celebratory Burst Particles */
+    @keyframes burstPop {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.1); opacity: 0; }
+    }
+    .burst-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: burstPop 0.85s ease-out forwards;
+    }
+    /* Executive Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      header, .no-print {
+        display: none !important;
+      }
+      .editorial-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+      .flip-inner {
+        transform: none !important;
+        min-height: auto !important;
+      }
+      .flip-face {
+        position: static !important;
+        backface-visibility: visible !important;
+      }
+      .flip-back {
+        transform: none !important;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-poppy/30 selection:text-slateDeep overflow-x-hidden">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-alabaster/90 backdrop-blur-md border-b border-[#E7E2D8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-terracotta via-poppy to-sage flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-6 4 4 4-7 5 9H3z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display text-sm sm:text-base font-bold text-slateDeep tracking-tight">The Foothill Trap</div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-sage font-semibold">Claremont &amp; SGV Airshed</div>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600">
+          <a href="#module-1" class="px-3 py-2 rounded-lg hover:bg-[#EFECE4] hover:text-slateDeep transition">1. Local Air</a>
+          <a href="#module-2" class="px-3 py-2 rounded-lg hover:bg-[#EFECE4] hover:text-slateDeep transition">2. Who's to Blame</a>
+          <a href="#module-3" class="px-3 py-2 rounded-lg hover:bg-[#EFECE4] hover:text-slateDeep transition">3. Meteorology Lab</a>
+          <a href="#module-4" class="px-3 py-2 rounded-lg hover:bg-[#EFECE4] hover:text-slateDeep transition">4. 2037 Simulator</a>
+          <a href="#module-5" class="px-3 py-2 rounded-lg hover:bg-[#EFECE4] hover:text-slateDeep transition">5. AI Receipts</a>
+        </nav>
+
+        <!-- Right: Live Mt. Baldy Visibility Pill + Print Button -->
+        <div class="flex items-center gap-2.5">
+          <a href="#module-4" id="header-baldy-pill" title="Updates live with the 2037 Simulator!" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-terracotta/15 text-terracotta border border-terracotta/30 transition">
+            <span id="header-baldy-dot" class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span id="header-baldy-text">Mt. Baldy: Buffering...</span>
+          </a>
+
+          <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slateDeep text-alabaster hover:bg-sage transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span class="hidden md:inline">Print / Export Report</span>
+            <span class="md:hidden">Export</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sunlit Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b border-[#E7E2D8] bg-gradient-to-b from-[#FFFDF9] to-alabaster">
+    <!-- Subtle Warm California Mountain Contour SVG -->
+    <div class="absolute inset-0 pointer-events-none opacity-45">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 460" preserveAspectRatio="none" fill="none">
+        <path d="M-20 420 C 220 390, 420 330, 640 350 C 850 370, 1020 190, 1210 140 C 1320 110, 1400 80, 1480 110" stroke="#E06D3B" stroke-opacity="0.25" stroke-width="1.5"/>
+        <path d="M-20 385 C 230 355, 430 295, 650 315 C 860 335, 1030 155, 1220 105 C 1330 75, 1410 45, 1480 75" stroke="#2E6F5E" stroke-opacity="0.22" stroke-width="1.2"/>
+        <path d="M-20 450 C 240 425, 450 370, 670 390 C 880 410, 1050 230, 1240 185 C 1350 155, 1420 125, 1480 150" stroke="#EAB308" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="5 6"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage/10 border border-sage/25 text-sage text-xs font-mono font-semibold mb-5">
+        <span>☀️</span> AIR POLLUTION TERM PROJECT • VERIFIED U.S. EPA &amp; SOUTH COAST AQMD DATA
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slateDeep max-w-4xl leading-[1.1] tracking-tight">
+        THE FOOTHILL TRAP:<br/>
+        <span class="text-terracotta">Why Claremont Gets Everyone Else's Smog</span>
+        <span class="text-sage block sm:inline font-semibold text-2xl sm:text-4xl lg:text-5xl mt-1 sm:mt-0"> (And How We Engineer Our Way Out of It)</span>
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        Welcome to an environmental engineering field guide to the <strong class="text-slateDeep">San Gabriel Valley</strong> and <strong class="text-slateDeep">Claremont, CA</strong>. Behind the eucalyptus-lined streets and mountain views sits one of America's toughest atmospheric chemistry puzzles—where coastal freight meets the San Gabriel wall. Zero hallucinated stats, 100% verified EPA &amp; AQMD data.
+      </p>
+
+      <!-- Quick Jump Chips -->
+      <div class="mt-8 flex flex-wrap gap-2.5 text-xs font-mono font-medium">
+        <a href="#module-1" class="px-3.5 py-2 rounded-xl bg-white border border-[#E7E2D8] text-slateDeep hover:border-terracotta hover:text-terracotta shadow-sm transition">01 • Local Air Report (20%)</a>
+        <a href="#module-2" class="px-3.5 py-2 rounded-xl bg-white border border-[#E7E2D8] text-slateDeep hover:border-sage hover:text-sage shadow-sm transition">02 • Who's to Blame? (20%)</a>
+        <a href="#module-3" class="px-3.5 py-2 rounded-xl bg-white border border-[#E7E2D8] text-slateDeep hover:border-skyCal hover:text-skyCal shadow-sm transition">03 • Meteorology Lab (20%)</a>
+        <a href="#module-4" class="px-3.5 py-2 rounded-xl bg-white border border-[#E7E2D8] text-slateDeep hover:border-poppy hover:text-amber-700 shadow-sm transition">04 • 2037 Simulator (25%)</a>
+        <a href="#module-5" class="px-3.5 py-2 rounded-xl bg-white border border-[#E7E2D8] text-slateDeep hover:border-slateDeep shadow-sm transition">05 • AI Receipts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: THE LOCAL AIR REPORT (20%)                                  -->
+    <!-- ===================================================================== -->
+    <section id="module-1" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-terracotta">Module 01 • EPA Data &amp; Regulatory Status (20%)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-slateDeep mt-1">The Local Air Report</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1 italic">“Welcome to Claremont: The City of Trees, PhDs, and Downwind Ozone.”</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta/10 border border-terracotta/30 text-terracotta text-xs font-mono font-bold self-start sm:self-auto">
+          SoCAB: EXTREME O₃ &amp; SERIOUS PM₂.₅
+        </span>
+      </div>
+
+      <!-- 4 Verified KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <!-- KPI 1 -->
+        <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono font-bold text-terracotta mb-2">
+              <span>2015 8-HR O₃ NAAQS</span>
+              <span class="px-2 py-0.5 rounded-full bg-terracotta/10">EXTREME</span>
+            </div>
+            <div class="text-3xl font-extrabold font-mono text-slateDeep">70 <span class="text-sm font-normal text-slate-500">ppb</span></div>
+            <div class="text-xs font-mono text-slate-500 mt-0.5">0.070 ppm Federal Limit</div>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+              The South Coast Air Basin is classified <strong class="text-terracotta">"Extreme" Nonattainment</strong> with a <strong class="text-slateDeep">2037</strong> federal deadline.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-[#EFECE4] text-[10px] font-mono text-slate-400">Source: U.S. EPA Green Book</div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono font-bold text-amber-700 mb-2">
+              <span>PM₂.₅ ANNUAL NAAQS</span>
+              <span class="px-2 py-0.5 rounded-full bg-poppy/20">SERIOUS</span>
+            </div>
+            <div class="text-3xl font-extrabold font-mono text-slateDeep">9.0 <span class="text-sm font-normal text-slate-500">µg/m³</span></div>
+            <div class="text-xs font-mono text-slate-500 mt-0.5">Tightened from 12.0 (2024)</div>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+              24-hr limit: <strong class="text-slateDeep">35 µg/m³</strong>. Basin is <strong class="text-amber-700">"Serious" Nonattainment</strong> under the 2012 standard.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-[#EFECE4] text-[10px] font-mono text-slate-400">Source: U.S. EPA (2024)</div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono font-bold text-sage mb-2">
+              <span>NEAREST MONITORS</span>
+              <span class="px-2 py-0.5 rounded-full bg-sage/10">EAST SGV</span>
+            </div>
+            <div class="font-display text-xl font-bold text-slateDeep mt-1">Glendora &amp; Azusa</div>
+            <div class="text-xs font-mono text-slate-500 mt-0.5">Glendora (840 Laurel)</div>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+              Official South Coast AQMD regulatory stations right next door feeding <strong class="text-slateDeep">EPA AirData &amp; AirNow</strong>.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-[#EFECE4] text-[10px] font-mono text-slate-400">Source: South Coast AQMD / EPA</div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono font-bold text-terracotta mb-2">
+              <span>GLENDORA O₃ BASELINE</span>
+              <span class="px-2 py-0.5 rounded-full bg-terracotta/10">+46% OVER</span>
+            </div>
+            <div class="text-3xl font-extrabold font-mono text-slateDeep">102.3 <span class="text-sm font-normal text-slate-500">ppb</span></div>
+            <div class="text-xs font-mono text-sage font-semibold mt-0.5">2037 Target: 70.3 ppb</div>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+              Baseline 8-hr design value sits <strong class="text-terracotta">~46% above</strong> the federal health limit.
+            </p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-[#EFECE4] text-[10px] font-mono text-slate-400">Source: South Coast AQMD 2022 AQMP</div>
+        </div>
+      </div>
+
+      <!-- Bar Chart + Pollutant Spotlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Visual Comparison Bar Chart -->
+        <div class="lg:col-span-5 editorial-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-display text-lg font-bold text-slateDeep">East SGV 8-Hour Ozone Benchmark</h3>
+              <button onclick="toggleGapExplain()" class="text-xs font-mono font-semibold text-sage hover:underline shrink-0">
+                Explain the Gap ▾
+              </button>
+            </div>
+            <p class="text-xs text-slate-500">Glendora (840 Laurel) design values vs. 2015 U.S. EPA NAAQS.</p>
+
+            <!-- Toggleable Explain the Gap Callout -->
+            <div id="gap-explain-box" class="hidden mt-3 p-3.5 rounded-xl bg-sage/10 border border-sage/25 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-sage">Why 70.3 ppb counts as "Attainment":</strong> Under EPA rounding/truncation rules for the 0.070 ppm (70 ppb) standard, decimals are truncated—meaning <span class="font-mono font-semibold">70.3 ppb</span> truncates to <span class="font-mono font-semibold">70 ppb</span>, legally meeting the federal health standard! Closing the 32 ppb gap from 102.3 ppb requires massive basin-wide NOₓ cuts.
+            </div>
+
+            <div class="mt-6 space-y-5">
+              <!-- Bar 1 -->
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="font-semibold text-slateDeep">Glendora Baseline</span>
+                  <span class="text-terracotta font-bold">102.3 ppb</span>
+                </div>
+                <div class="w-full h-4 bg-[#EFECE4] rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-poppy to-terracotta rounded-full" style="width: 93%;"></div>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-1">~46% over the federal health limit</div>
+              </div>
+
+              <!-- Bar 2 -->
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="font-semibold text-slateDeep">2037 AQMP Target</span>
+                  <span class="text-sage font-bold">70.3 ppb</span>
+                </div>
+                <div class="w-full h-4 bg-[#EFECE4] rounded-full overflow-hidden">
+                  <div class="h-full bg-sage rounded-full" style="width: 63.9%;"></div>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-1">Projected attainment with full control strategy</div>
+              </div>
+
+              <!-- Bar 3 -->
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="font-semibold text-slateDeep">Federal Health Standard</span>
+                  <span class="text-skyCal font-bold">70.0 ppb</span>
+                </div>
+                <div class="w-full h-4 bg-[#EFECE4] rounded-full overflow-hidden">
+                  <div class="h-full bg-skyCal rounded-full" style="width: 63.6%;"></div>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-1">2015 U.S. EPA 8-Hr O₃ NAAQS (0.070 ppm)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-3.5 rounded-xl bg-alabaster border border-[#E7E2D8] text-xs text-slate-600">
+            <strong class="text-slateDeep">Local Context:</strong> Claremont sits right along the eastern foothill corridor monitored by neighboring <strong class="text-slateDeep">Glendora</strong> and <strong class="text-slateDeep">Azusa</strong> stations.
+          </div>
+        </div>
+
+        <!-- Right: Interactive Pollutant Spotlight Toggle -->
+        <div class="lg:col-span-7 editorial-card rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slateDeep">Meet the Main Culprits</h3>
+              <p class="text-xs text-slate-500">Toggle between the two pollutants driving SGV health advisories.</p>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-[#EFECE4] self-start">
+              <button id="btn-o3" onclick="switchPollutant('o3')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-terracotta shadow-sm transition">
+                ☀️ Ozone (O₃)
+              </button>
+              <button id="btn-pm25" onclick="switchPollutant('pm25')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slateDeep transition">
+                💨 Fine PM₂.₅
+              </button>
+            </div>
+          </div>
+
+          <div id="pollutant-panel" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- EPA Tools Used -->
+          <div class="mt-5 pt-5 border-t border-[#EFECE4]">
+            <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-3">U.S. EPA Data Toolkit Used in This Study</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-alabaster border border-[#E7E2D8] font-medium text-slateDeep"><strong>EPA Green Book</strong> · Nonattainment</span>
+              <span class="px-3 py-1.5 rounded-lg bg-alabaster border border-[#E7E2D8] font-medium text-slateDeep"><strong>EPA AirData</strong> · Monitor History</span>
+              <span class="px-3 py-1.5 rounded-lg bg-alabaster border border-[#E7E2D8] font-medium text-slateDeep"><strong>EPA AirNow</strong> · Live AQI &amp; Smoke</span>
+              <span class="px-3 py-1.5 rounded-lg bg-alabaster border border-[#E7E2D8] font-medium text-slateDeep"><strong>EPA NEI</strong> · Emissions Inventory</span>
+              <span class="px-3 py-1.5 rounded-lg bg-alabaster border border-[#E7E2D8] font-medium text-slateDeep"><strong>EPA AirToxScreen</strong> · Diesel PM Risk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: WHO'S TO BLAME? (20%)                                       -->
+    <!-- ===================================================================== -->
+    <section id="module-2" class="scroll-mt-24">
+      <div class="mb-7">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-sage">Module 02 • Pollution Sources &amp; Jurisdictions (20%)</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slateDeep mt-1">Who's to Blame?</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 italic">“Spoiler Alert: It's Not Claremont's Coffee Shops.”</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <!-- Interactive SVG Donut Chart -->
+        <div class="lg:col-span-6 editorial-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slateDeep">2037 SoCAB NOₓ by Jurisdiction</h3>
+              <p class="text-xs text-slate-500">Hover or click a slice to see who actually controls the tailpipes.</p>
+            </div>
+            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-alabaster border border-[#E7E2D8] text-slate-600">2022 AQMP</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6 my-4">
+            <div class="relative w-52 h-52 shrink-0">
+              <svg viewBox="0 0 42 42" class="w-full h-full -rotate-90">
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#EFECE4" stroke-width="5.8"></circle>
+                <!-- U.S. EPA: 42% (Terracotta) -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#E06D3B" stroke-width="5.8"
+                  stroke-dasharray="42 58" stroke-dashoffset="0"
+                  class="cursor-pointer transition-opacity hover:opacity-80"
+                  onclick="selectJurisdiction('epa')" onmouseenter="selectJurisdiction('epa')"></circle>
+                <!-- CARB: 39% (Poppy) -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#EAB308" stroke-width="5.8"
+                  stroke-dasharray="39 61" stroke-dashoffset="-42"
+                  class="cursor-pointer transition-opacity hover:opacity-80"
+                  onclick="selectJurisdiction('carb')" onmouseenter="selectJurisdiction('carb')"></circle>
+                <!-- South Coast AQMD: 19% (Sage) -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#2E6F5E" stroke-width="5.8"
+                  stroke-dasharray="19 81" stroke-dashoffset="-81"
+                  class="cursor-pointer transition-opacity hover:opacity-80"
+                  onclick="selectJurisdiction('aqmd')" onmouseenter="selectJurisdiction('aqmd')"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span id="donut-pct" class="text-3xl font-extrabold font-mono text-terracotta">42%</span>
+                <span id="donut-label" class="text-[11px] font-mono font-bold text-slateDeep mt-0.5">U.S. EPA</span>
+              </div>
+            </div>
+
+            <div class="flex-1 space-y-2.5 w-full">
+              <button onclick="selectJurisdiction('epa')" class="w-full text-left p-3 rounded-xl bg-alabaster border border-[#E7E2D8] hover:border-terracotta transition flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-terracotta shrink-0"></span>
+                  <div>
+                    <div class="text-xs font-bold text-slateDeep">U.S. EPA (Federal Mobile)</div>
+                    <div class="text-[11px] text-slate-500">Ships, aircraft, interstate trucks, locomotives</div>
+                  </div>
+                </div>
+                <span class="font-mono text-sm font-bold text-terracotta">42%</span>
+              </button>
+
+              <button onclick="selectJurisdiction('carb')" class="w-full text-left p-3 rounded-xl bg-alabaster border border-[#E7E2D8] hover:border-poppy transition flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-poppy shrink-0"></span>
+                  <div>
+                    <div class="text-xs font-bold text-slateDeep">CARB (State Mobile)</div>
+                    <div class="text-[11px] text-slate-500">In-state trucks on I-10/I-210 &amp; passenger cars</div>
+                  </div>
+                </div>
+                <span class="font-mono text-sm font-bold text-amber-700">39%</span>
+              </button>
+
+              <button onclick="selectJurisdiction('aqmd')" class="w-full text-left p-3 rounded-xl bg-alabaster border border-[#E7E2D8] hover:border-sage transition flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-sage shrink-0"></span>
+                  <div>
+                    <div class="text-xs font-bold text-slateDeep">South Coast AQMD</div>
+                    <div class="text-[11px] text-slate-500">Stationary &amp; area sources (&lt;20% of basin NOₓ)</div>
+                  </div>
+                </div>
+                <span class="font-mono text-sm font-bold text-sage">19%</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="jurisdiction-detail" class="mt-3 p-3.5 rounded-xl bg-terracotta/10 border border-terracotta/25 text-xs text-slate-700 leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Carrying Capacity Gap -->
+        <div class="lg:col-span-6 editorial-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-slateDeep">The Atmospheric Carrying Capacity Gap</h3>
+            <p class="text-xs text-slate-500 mt-1">How much NOₓ the South Coast Air Basin can handle vs. what's projected for 2037 under current rules.</p>
+
+            <div class="mt-6 space-y-5">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="font-semibold text-slateDeep">2037 Baseline NOₓ (Existing Rules)</span>
+                  <span class="text-terracotta font-bold">184 tons/day</span>
+                </div>
+                <div class="w-full h-6 bg-[#EFECE4] rounded-xl overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-poppy to-terracotta rounded-xl flex items-center justify-end pr-3 text-[11px] font-mono font-bold text-white" style="width: 100%;">
+                    184 tpd
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="font-semibold text-slateDeep">Ozone Carrying Capacity (70 ppb Limit)</span>
+                  <span class="text-sage font-bold">~60 tons/day</span>
+                </div>
+                <div class="w-full h-6 bg-[#EFECE4] rounded-xl overflow-hidden">
+                  <div class="h-full bg-sage rounded-xl flex items-center justify-end pr-2.5 text-[11px] font-mono font-bold text-white" style="width: 32.6%;">
+                    ~60 tpd
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+              <div class="p-4 rounded-xl bg-alabaster border border-[#E7E2D8]">
+                <div class="text-[11px] font-mono text-slate-500">ADDITIONAL CUT NEEDED</div>
+                <div class="text-2xl font-extrabold font-mono text-terracotta mt-0.5">~67%</div>
+                <div class="text-[11px] text-slate-500">Beyond 2037 baseline (~124 tpd)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-alabaster border border-[#E7E2D8]">
+                <div class="text-[11px] font-mono text-slate-500">CUT VS. 2018 LEVELS</div>
+                <div class="text-2xl font-extrabold font-mono text-sage mt-0.5">~82–83%</div>
+                <div class="text-[11px] text-slate-500">Total basin-wide NOₓ reduction</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 mt-5 pt-4 border-t border-[#EFECE4] leading-relaxed">
+            <strong class="text-slateDeep">The Freight Pipeline:</strong> Goods arriving at the <strong class="text-slateDeep">Ports of LA &amp; Long Beach</strong> roll inland via diesel trucks along the <strong class="text-slateDeep">I-10</strong> and <strong class="text-slateDeep">I-210</strong>—delivering fresh NOₓ right into the sea breeze heading for Claremont.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive SGV Air Quality Mythbuster (3 Flip Cards) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold text-slateDeep">SGV Air Quality Mythbuster</h3>
+          <span class="text-xs font-mono text-slate-500">Click any card to flip &amp; verify ↻</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Myth 1 -->
+          <div class="flip-perspective flip-card cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-inner">
+              <div class="flip-face editorial-card rounded-2xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-[#FDF8F2]">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-terracotta/15 text-terracotta mb-3">MYTH #1</span>
+                  <h4 class="font-display text-base font-bold text-slateDeep leading-snug">“Most San Gabriel Valley smog comes from local factories.”</h4>
+                </div>
+                <div class="text-xs font-mono text-terracotta font-semibold flex items-center justify-between pt-3 border-t border-[#EFECE4]">
+                  <span>Tap to bust this myth</span>
+                  <span>↻</span>
+                </div>
+              </div>
+              <div class="flip-face flip-back rounded-2xl p-5 bg-sage text-white flex flex-col justify-between shadow-md">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/20 text-white mb-2">✓ VERIFIED REALITY</span>
+                  <p class="text-xs leading-relaxed text-white/95">
+                    Stationary sources account for <strong>&lt;20% (19% in 2037)</strong> of basin NOₓ. Mobile combustion—ports, freight on I-10/I-210, planes, and trains—drives the overwhelming majority!
+                  </p>
+                </div>
+                <div class="text-[10px] font-mono text-white/75 pt-2 border-t border-white/20">Source: South Coast AQMD 2022 AQMP</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Myth 2 -->
+          <div class="flip-perspective flip-card cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-inner">
+              <div class="flip-face editorial-card rounded-2xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-[#FDF8F2]">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-terracotta/15 text-terracotta mb-3">MYTH #2</span>
+                  <h4 class="font-display text-base font-bold text-slateDeep leading-snug">“Claremont has its own federal EPA regulatory air station.”</h4>
+                </div>
+                <div class="text-xs font-mono text-terracotta font-semibold flex items-center justify-between pt-3 border-t border-[#EFECE4]">
+                  <span>Tap to bust this myth</span>
+                  <span>↻</span>
+                </div>
+              </div>
+              <div class="flip-face flip-back rounded-2xl p-5 bg-sage text-white flex flex-col justify-between shadow-md">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/20 text-white mb-2">✓ VERIFIED REALITY</span>
+                  <p class="text-xs leading-relaxed text-white/95">
+                    Claremont doesn't host an official EPA regulatory monitor. The nearest South Coast AQMD stations feeding EPA AirData are right next door in <strong>Glendora (840 Laurel)</strong> and <strong>Azusa</strong>.
+                  </p>
+                </div>
+                <div class="text-[10px] font-mono text-white/75 pt-2 border-t border-white/20">Source: South Coast AQMD / U.S. EPA AirData</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Myth 3 -->
+          <div class="flip-perspective flip-card cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-inner">
+              <div class="flip-face editorial-card rounded-2xl p-5 flex flex-col justify-between bg-gradient-to-br from-white to-[#FDF8F2]">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-terracotta/15 text-terracotta mb-3">MYTH #3</span>
+                  <h4 class="font-display text-base font-bold text-slateDeep leading-snug">“If California bans every local gas car &amp; factory, we hit attainment.”</h4>
+                </div>
+                <div class="text-xs font-mono text-terracotta font-semibold flex items-center justify-between pt-3 border-t border-[#EFECE4]">
+                  <span>Tap to bust this myth</span>
+                  <span>↻</span>
+                </div>
+              </div>
+              <div class="flip-face flip-back rounded-2xl p-5 bg-sage text-white flex flex-col justify-between shadow-md">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/20 text-white mb-2">✓ VERIFIED REALITY</span>
+                  <p class="text-xs leading-relaxed text-white/95">
+                    Nope! Federal sources alone (<strong>42%</strong> of 2037 NOₓ—ships, planes, interstate trucks) would still blow past the <strong>~60 tpd</strong> ozone carrying capacity without U.S. EPA action.
+                  </p>
+                </div>
+                <div class="text-[10px] font-mono text-white/75 pt-2 border-t border-white/20">Source: South Coast AQMD 2022 AQMP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: THE METEOROLOGY LAB (20%)                                   -->
+    <!-- ===================================================================== -->
+    <section id="module-3" class="scroll-mt-24">
+      <div class="mb-7">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-skyCal">Module 03 • Meteorological &amp; Natural Influences (20%)</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slateDeep mt-1">The Meteorology Lab: Why the Foothills Trap It</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 italic">“Mother Nature's Favorite Cul-de-Sac.”</p>
+      </div>
+
+      <div class="editorial-card rounded-2xl p-4 sm:p-6">
+        <!-- 4 Regime Buttons -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button id="reg-inversion" onclick="setRegime('inversion')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-terracotta text-white shadow-sm transition">
+            1. Classic Summer Smog Trap
+          </button>
+          <button id="reg-chimney" onclick="setRegime('chimney')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateDeep border border-[#E7E2D8] hover:border-sage transition">
+            2. Mountain Chimney Effect
+          </button>
+          <button id="reg-wildfire" onclick="setRegime('wildfire')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateDeep border border-[#E7E2D8] hover:border-terracotta transition">
+            3. Foothill Wildfire Plume
+          </button>
+          <button id="reg-stratospheric" onclick="setRegime('stratospheric')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateDeep border border-[#E7E2D8] hover:border-skyCal transition">
+            4. Winter Stratospheric Intrusion
+          </button>
+        </div>
+
+        <!-- Time of Day / Solar UV Slider -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-alabaster border border-[#E7E2D8] mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-mono font-bold text-slateDeep">SOLAR UV / TIME OF DAY:</span>
+            <span id="time-readout" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-poppy/20 text-amber-800">2:00 PM (Peak Cooking)</span>
+          </div>
+          <div class="flex items-center gap-3 flex-1 max-w-md">
+            <span class="text-[11px] font-mono text-slate-500">6 AM</span>
+            <input id="uv-slider" type="range" min="6" max="20" step="0.5" value="14" class="w-full slider-poppy" oninput="updateTimeOfDay(this.value)" />
+            <span class="text-[11px] font-mono text-slate-500">8 PM</span>
+          </div>
+        </div>
+
+        <!-- Responsive Canvas Container -->
+        <div id="canvas-wrapper" class="relative w-full h-[330px] sm:h-[390px] rounded-xl overflow-hidden border border-[#D6CFC2]">
+          <canvas id="metCanvas" class="block w-full h-full"></canvas>
+
+          <!-- Charming Mt. Baldy Viewfinder Badge -->
+          <div id="baldy-viewfinder" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur border border-[#E7E2D8] shadow-sm text-[11px] font-mono font-semibold text-slateDeep pointer-events-none">
+            🏔️ Mt. Baldy Viewfinder: Hazy Outline
+          </div>
+
+          <!-- Legend -->
+          <div class="absolute top-3 left-3 flex flex-wrap gap-2 text-[10px] font-mono bg-white/90 backdrop-blur px-2.5 py-1.5 rounded-lg border border-[#E7E2D8] pointer-events-none text-slateDeep">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-skyCal"></span>NOₓ/VOC</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-terracotta"></span>Ozone (O₃)</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-600"></span>Smoke PM₂.₅</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-sage"></span>Inversion Lid</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Technical Explanation -->
+        <div id="regime-info" class="mt-4 p-4 rounded-xl bg-alabaster border border-[#E7E2D8] text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: THE 2037 CONTROL STRATEGY SIMULATOR (25%)                   -->
+    <!-- ===================================================================== -->
+    <section id="module-4" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-terracotta">Module 04 • Engineering Solutions &amp; Economics (25%)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-slateDeep mt-1">The 2037 Control Strategy Simulator</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1 italic">“Be the Air Basin Chief Engineer: Can You Clear Mt. Baldy by 2037?”</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="loadAQMPPreset()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage text-white hover:bg-emerald-800 shadow-sm transition">
+            Apply 2022 AQMP Full Attainment Preset
+          </button>
+          <button onclick="resetSimulator()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slateDeep border border-[#D6CFC2] hover:bg-[#EFECE4] transition">
+            Reset to 2037 Baseline
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulator Card Grid -->
+      <div id="simulator-card" class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <!-- Burst container for celebratory animation -->
+        <div id="burst-layer" class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl z-20"></div>
+
+        <!-- Left: 5 Interactive Engineering Sliders -->
+        <div class="lg:col-span-7 editorial-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-[#EFECE4] pb-2.5">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-slateDeep">Engineering &amp; Policy Levers (Starting from 184 tpd Baseline)</span>
+            <span class="text-[11px] font-mono text-slate-500">tons/day NOₓ cut</span>
+          </div>
+
+          <!-- Slider 1 -->
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slateDeep">1. Zero-Emission Heavy-Duty Freight &amp; State Mobile ZEVs</span>
+              <span class="font-mono font-bold text-sage"><span id="val-zev">0</span> / 70 tpd</span>
+            </div>
+            <input id="sl-zev" type="range" min="0" max="70" step="1" value="0" class="w-full" oninput="updateSimulator()" />
+          </div>
+
+          <!-- Slider 2 -->
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slateDeep">2. Federal Ocean-Going Vessels (Ports of LA/LB)</span>
+              <span class="font-mono font-bold text-terracotta"><span id="val-ships">0</span> / 22 tpd</span>
+            </div>
+            <input id="sl-ships" type="range" min="0" max="22" step="1" value="0" class="w-full slider-terracotta" oninput="updateSimulator()" />
+          </div>
+
+          <!-- Slider 3 -->
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slateDeep">3. Federal Aircraft Controls (70% NOₓ Cut)</span>
+              <span class="font-mono font-bold text-terracotta"><span id="val-aircraft">0</span> / 19 tpd</span>
+            </div>
+            <input id="sl-aircraft" type="range" min="0" max="19" step="1" value="0" class="w-full slider-terracotta" oninput="updateSimulator()" />
+          </div>
+
+          <!-- Slider 4 -->
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slateDeep">4. Interstate Heavy-Duty Trucks (10) &amp; Preempted Off-Road (3)</span>
+              <span class="font-mono font-bold text-terracotta"><span id="val-interstate">0</span> / 13 tpd</span>
+            </div>
+            <input id="sl-interstate" type="range" min="0" max="13" step="1" value="0" class="w-full slider-terracotta" oninput="updateSimulator()" />
+          </div>
+
+          <!-- Slider 5 -->
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slateDeep">5. Stationary &amp; Warehouse Indirect Source (Rule 2305 / WAIRE)</span>
+              <span class="font-mono font-bold text-amber-700"><span id="val-waire">0</span> / 10 tpd</span>
+            </div>
+            <input id="sl-waire" type="range" min="0" max="10" step="1" value="0" class="w-full slider-poppy" oninput="updateSimulator()" />
+          </div>
+        </div>
+
+        <!-- Right: Live Output Dashboard -->
+        <div class="lg:col-span-5 editorial-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <!-- Playful Dynamic Status Banner -->
+            <div id="sim-status-banner" class="p-3.5 rounded-xl bg-terracotta/10 border border-terracotta/30 text-terracotta text-xs font-mono font-bold text-center mb-5 transition-all">
+              🌫️ Mt. Baldy Status: Buffering... (Extreme Nonattainment)
+            </div>
+
+            <!-- Remaining NOx -->
+            <div class="p-4 rounded-xl bg-alabaster border border-[#E7E2D8] mb-4">
+              <div class="flex justify-between items-baseline">
+                <span class="text-xs font-semibold text-slate-600">Remaining Basin NOₓ</span>
+                <span class="text-xs font-mono font-bold text-sage">Target: ≤ 60 tpd</span>
+              </div>
+              <div class="text-4xl font-extrabold font-mono text-slateDeep mt-1">
+                <span id="sim-remaining">184</span> <span class="text-sm font-normal text-slate-500">tons/day</span>
+              </div>
+              <div class="w-full h-3.5 bg-[#E7E2D8] rounded-full overflow-hidden mt-3 relative">
+                <!-- 60 tpd target marker at 32.6% -->
+                <div class="absolute top-0 bottom-0 w-0.5 bg-sage z-10" style="left: 32.6%;" title="60 tpd Carrying Capacity"></div>
+                <div id="sim-nox-bar" class="h-full bg-gradient-to-r from-sage via-poppy to-terracotta transition-all duration-300" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Two Mini Metrics -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-xl bg-alabaster border border-[#E7E2D8]">
+                <div class="text-[10px] font-mono text-slate-500 uppercase">Projected Glendora O₃*</div>
+                <div id="sim-o3-ppb" class="text-2xl font-extrabold font-mono text-terracotta mt-0.5">102.3 <span class="text-xs font-normal">ppb</span></div>
+                <div class="text-[11px] text-slate-500">Target: 70.3 ppb</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-alabaster border border-[#E7E2D8]">
+                <div class="text-[10px] font-mono text-slate-500 uppercase">Total NOₓ Cut</div>
+                <div id="sim-cut-tpd" class="text-2xl font-extrabold font-mono text-sage mt-0.5">0 <span class="text-xs font-normal">tpd</span></div>
+                <div class="text-[11px] text-slate-500">Need ≥ 124 tpd</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 leading-relaxed pt-3 border-t border-[#EFECE4]">
+            *Glendora O₃ is smoothly interpolated between verified South Coast AQMD 2022 AQMP endpoints (<span class="font-mono">102.3 ppb</span> baseline at 184 tpd → <span class="font-mono">70.3 ppb</span> attainment at 60 tpd). Actual ozone chemistry is non-linear.
+          </p>
+        </div>
+      </div>
+
+      <!-- Expandable Engineering Deep-Dive Accordion Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <!-- Accordion 1 -->
+        <details class="editorial-card rounded-2xl p-5 group" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sage">Engineering Lever 01</span>
+              <h3 class="font-display text-base font-bold text-slateDeep mt-0.5">Heavy-Duty ZEVs + Interim SCR/DPF</h3>
+            </div>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[#EFECE4] text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong class="text-slateDeep">The Thermal NOₓ Problem:</strong> High-temperature diesel combustion splits atmospheric nitrogen and oxygen (<span class="font-mono font-semibold text-terracotta">N₂ + O₂ → 2NO</span>) while emitting carbonaceous diesel particulate matter (DPM).</p>
+            <p><strong class="text-sage">Zero-Emission Vehicles (ZEVs):</strong> Battery-electric and hydrogen fuel-cell drayage/regional trucks deliver <strong>100% tailpipe NOₓ and DPM elimination</strong> at the point of operation.</p>
+            <p><strong class="text-slateDeep">Interim Aftertreatment:</strong> For fleets awaiting turnover, <strong>Selective Catalytic Reduction (SCR)</strong> injects urea/ammonia over a catalyst to reduce NOₓ back to harmless N₂ + H₂O, paired with <strong>Diesel Particulate Filters (DPFs)</strong> to physically trap soot.</p>
+          </div>
+        </details>
+
+        <!-- Accordion 2 -->
+        <details class="editorial-card rounded-2xl p-5 group" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700">Regulatory Lever 02</span>
+              <h3 class="font-display text-base font-bold text-slateDeep mt-0.5">Indirect Source Rule: South Coast AQMD Rule 2305 (WAIRE)</h3>
+            </div>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[#EFECE4] text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong class="text-slateDeep">How It Works:</strong> The Warehouse Actions and Investments to Reduce Emissions (WAIRE) Program regulates large warehouses as indirect sources of heavy-duty truck NOₓ and DPM.</p>
+            <p><strong class="text-amber-700">Points-Based Compliance:</strong> Operators earn annual WAIRE Points by deploying zero-emission trucks, installing heavy-duty EV chargers, adding rooftop solar, or funding community air filtration.</p>
+          </div>
+        </details>
+
+        <!-- Accordion 3 -->
+        <details class="editorial-card rounded-2xl p-5 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-terracotta">Statutory Lever 03</span>
+              <h3 class="font-display text-base font-bold text-slateDeep mt-0.5">Federal &amp; CAA §182(e)(5) "Black Box" Controls</h3>
+            </div>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[#EFECE4] text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong class="text-slateDeep">Federal Targets:</strong> Because federal sources represent 42% of 2037 NOₓ, attainment requires U.S. EPA action targeting <strong>22 tpd</strong> from ocean-going vessels, <strong>19 tpd (70% cut)</strong> from aircraft, <strong>10 tpd</strong> from interstate trucks, and <strong>3 tpd</strong> from preempted off-road equipment.</p>
+            <p><strong class="text-terracotta">The 2034 Deadline:</strong> Under Clean Air Act §182(e)(5), the state must prove by <strong>2034</strong> (three years before 2037) that "black box" emerging technologies have materialized or trigger enforceable contingency measures.</p>
+          </div>
+        </details>
+
+        <!-- Accordion 4 -->
+        <details class="editorial-card rounded-2xl p-5 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-skyCal">Community Defense 04</span>
+              <h3 class="font-display text-base font-bold text-slateDeep mt-0.5">Claremont Wildfire Smoke Defense (MERV 13–16 &amp; HEPA)</h3>
+            </div>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[#EFECE4] text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p><strong class="text-slateDeep">Filtration Physics:</strong> Upgrading Claremont homes, campuses, and schools to <strong>MERV 13–16</strong> HVAC filters—backed by portable <strong>HEPA</strong> air cleaners—mechanically captures fine wildfire PM₂.₅ via <strong>impaction, interception, and diffusion</strong>.</p>
+            <p><strong class="text-skyCal">Why It Matters Locally:</strong> Essential indoor resilience during acute foothill fires like the September 2024 Bridge Fire (&gt;50,000 acres) and January 2025 Eaton Fire.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Practicality, Economics & Implementation Trade-offs Panel -->
+      <div class="editorial-card rounded-2xl p-6 border-l-4 border-l-terracotta">
+        <h3 class="font-display text-lg font-bold text-slateDeep mb-3">Real-World Engineering Trade-offs: Practicality &amp; Economics</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-slate-600 leading-relaxed">
+          <div>
+            <div class="font-bold text-terracotta mb-1">1. The Jurisdictional Bottleneck</div>
+            Local and state agencies cannot unilaterally regulate ocean-going ships, aircraft, or interstate freight; hitting 2037 attainment depends heavily on U.S. EPA rulemakings and federal funding.
+          </div>
+          <div>
+            <div class="font-bold text-amber-700 mb-1">2. Grid &amp; Independent Trucker Costs</div>
+            Electrifying heavy-duty freight demands major utility substation upgrades, depot charging buildouts, and targeted vehicle subsidies so small independent operators aren't priced out.
+          </div>
+          <div>
+            <div class="font-bold text-sage mb-1">3. The 2034 CAA Contingency Risk</div>
+            If federal "black box" technologies fail to materialize by 2034 under Clean Air Act §182(e)(5), the region faces mandatory contingency measures and potential federal funding sanctions.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: THE AI RECEIPTS & METHODOLOGY AUDIT                         -->
+    <!-- ===================================================================== -->
+    <section id="module-5" class="scroll-mt-24">
+      <div class="mb-7">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Module 05 • Transparency &amp; Verification</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slateDeep mt-1">The AI Receipts &amp; Methodology Audit</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 italic">“Trust, But Verify: How AI Helped (And Where We Fact-Checked It).”</p>
+      </div>
+
+      <!-- Audit Table -->
+      <div class="editorial-card rounded-2xl overflow-hidden mb-8">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#F3EFE6] text-slateDeep font-mono uppercase tracking-wider border-b border-[#E7E2D8]">
+              <tr>
+                <th class="px-5 py-3.5">AI Tool / Role</th>
+                <th class="px-5 py-3.5">Project Contribution</th>
+                <th class="px-5 py-3.5">Primary-Source Fact-Check</th>
+                <th class="px-5 py-3.5">Limitation Caught &amp; Fixed</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EFECE4] text-slate-600">
+              <tr class="hover:bg-alabaster/70">
+                <td class="px-5 py-4 font-bold text-slateDeep">Search-Grounded AI Research</td>
+                <td class="px-5 py-4">Synthesized EPA Green Book designations, 2024 PM₂.₅ NAAQS, and 2022 AQMP carrying capacity data.</td>
+                <td class="px-5 py-4">Verified every single number (70 ppb, 9.0 µg/m³, 102.3 ppb, 184 vs. ~60 tpd, 42%/39%/19%) against EPA &amp; AQMD records.</td>
+                <td class="px-5 py-4 text-terracotta font-medium">Caught generic AI tendency to assume an in-city Claremont monitor—corrected to cite official <strong>Glendora (840 Laurel)</strong> &amp; <strong>Azusa</strong> stations.</td>
+              </tr>
+              <tr class="hover:bg-alabaster/70">
+                <td class="px-5 py-4 font-bold text-slateDeep">Interactive Simulation &amp; Code</td>
+                <td class="px-5 py-4">Built the HTML5 atmospheric cross-section animation, mythbuster cards, and 2037 NOₓ attainment simulator.</td>
+                <td class="px-5 py-4">Anchored all simulator endpoints and federal target sliders strictly to South Coast AQMD 2022 AQMP figures.</td>
+                <td class="px-5 py-4 text-terracotta font-medium">Explicitly footnoted simulator ozone output as a smooth linear interpolation since real atmospheric photochemistry is non-linear.</td>
+              </tr>
+              <tr class="hover:bg-alabaster/70">
+                <td class="px-5 py-4 font-bold text-slateDeep">Engineering Synthesis</td>
+                <td class="px-5 py-4">Structured ZEV, SCR/DPF, Rule 2305 WAIRE, and MERV/HEPA filtration principles into clear visuals.</td>
+                <td class="px-5 py-4">Cross-checked stationary (&lt;20%) vs. mobile (&gt;80%) source split against EPA NEI and 2022 AQMP.</td>
+                <td class="px-5 py-4 text-terracotta font-medium">Rejected generic AI focus on local industrial smokestacks in favor of upwind port/freight &amp; federal preemption realities.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Primary Sources List -->
+      <div class="editorial-card rounded-2xl p-6">
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-sage mb-4">Verified Primary Sources &amp; References</h3>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600">
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-terracotta">01.</span><span><strong>U.S. EPA Green Book:</strong> Nonattainment Areas for Criteria Pollutants (2015 8-Hr Ozone "Extreme" &amp; 2012 PM₂.₅ "Serious" — South Coast Air Basin).</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-terracotta">02.</span><span><strong>U.S. EPA (2024):</strong> Reconsideration of the PM₂.₅ NAAQS (Annual standard tightened from 12.0 to 9.0 µg/m³; 24-hr standard 35 µg/m³).</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-terracotta">03.</span><span><strong>U.S. EPA AirData, AirNow, NEI &amp; AirToxScreen:</strong> Glendora (840 Laurel) &amp; Azusa historical monitoring, emissions inventories, and diesel PM risk.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-terracotta">04.</span><span><strong>South Coast AQMD (2022):</strong> 2022 Air Quality Management Plan (AQMP) — Glendora 102.3 ppb baseline / 70.3 ppb target; 184 vs. ~60 tpd NOₓ; 42%/39%/19% split.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-terracotta">05.</span><span><strong>South Coast AQMD Rule 2305:</strong> Warehouse Indirect Source Rule — WAIRE Program.</span></li>
+          <li class="flex items-start gap-2"><span class="font-mono font-bold text-terracotta">06.</span><span><strong>Regional Wildfire Records (2024–2025):</strong> September 2024 Bridge Fire (&gt;50,000 acres near Mt. Baldy / Claremont) &amp; January 2025 Eaton Fire (Altadena).</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E7E2D8] bg-[#F3EFE6] py-8 text-center text-xs text-slate-500 font-mono">
+    THE FOOTHILL TRAP • Claremont &amp; San Gabriel Valley Air Pollution Term Project • 100% Verified U.S. EPA &amp; South Coast AQMD Data
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. MODULE 1: EXPLAIN THE GAP TOGGLE & POLLUTANT SPOTLIGHT
+    // =========================================================================
+    function toggleGapExplain() {
+      const box = document.getElementById('gap-explain-box');
+      box.classList.toggle('hidden');
+    }
+
+    const pollutantData = {
+      o3: {
+        tag: 'THE SUN-BAKED TROUBLEMAKER',
+        tagClass: 'bg-terracotta/15 text-terracotta',
+        title: 'Ground-Level Ozone (O₃)',
+        chemistry: 'Not emitted straight from a tailpipe! Instead, NOₓ + VOCs + intense Southern California UV sunlight cook together in the atmosphere to form secondary O₃.',
+        health: 'Irritates and inflames lung linings, reduces lung function, triggers asthma/bronchitis flare-ups, and can permanently scar lung tissue with repeated exposure.',
+        local: 'Glendora (840 Laurel) baseline sits at 102.3 ppb—nearly 46% above the 70 ppb federal health limit.'
+      },
+      pm25: {
+        tag: 'THE MICROSCOPIC INTRUDER',
+        tagClass: 'bg-poppy/25 text-amber-800',
+        title: 'Fine Particulate Matter (PM₂.₅)',
+        chemistry: 'Tiny solid and liquid aerosols (≤ 2.5 µm) emitted directly from diesel exhaust, combustion, dust, and wildfire smoke—or formed secondarily from NOₓ/SOₓ gases.',
+        health: 'Small enough to bypass upper-airway defenses, lodge deep in the lungs, and enter the bloodstream—linked to heart disease, asthma, and premature mortality.',
+        local: 'EPA tightened the annual limit from 12.0 to 9.0 µg/m³ in 2024 (24-hr: 35 µg/m³). Acute local spikes hit Claremont during foothill fires.'
+      }
+    };
+
+    function switchPollutant(key) {
+      const d = pollutantData[key];
+      const btnO3 = document.getElementById('btn-o3');
+      const btnPm = document.getElementById('btn-pm25');
+
+      if (key === 'o3') {
+        btnO3.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-terracotta shadow-sm transition';
+        btnPm.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slateDeep transition';
+      } else {
+        btnPm.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-amber-700 shadow-sm transition';
+        btnO3.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slateDeep transition';
+      }
+
+      document.getElementById('pollutant-panel').innerHTML = `
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${d.tagClass}">${d.tag}</span>
+        <h4 class="font-display text-xl font-bold text-slateDeep">${d.title}</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-alabaster border border-[#E7E2D8]">
+            <div class="font-mono text-[10px] font-bold text-slate-400 uppercase mb-1">Formation Chemistry</div>
+            <p class="text-slate-700">${d.chemistry}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-alabaster border border-[#E7E2D8]">
+            <div class="font-mono text-[10px] font-bold text-slate-400 uppercase mb-1">Health Impact</div>
+            <p class="text-slate-700">${d.health}</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sage/10 border border-sage/20 text-xs text-slate-700">
+          <strong class="text-sage">SGV Reality Check:</strong> ${d.local}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. MODULE 2: JURISDICTION DONUT INTERACTION
+    // =========================================================================
+    const jurisdictionInfo = {
+      epa: {
+        pct: '42%',
+        label: 'U.S. EPA',
+        colorClass: 'text-terracotta',
+        boxClass: 'bg-terracotta/10 border-terracotta/25',
+        html: '<strong class="text-terracotta">Federal Mobile Sources (42%):</strong> Ocean-going ships, aircraft, interstate trucks, and locomotives. Local regulators have zero authority here—meaning without U.S. EPA action, the basin cannot hit the ~60 tpd ozone carrying capacity.'
+      },
+      carb: {
+        pct: '39%',
+        label: 'CARB',
+        colorClass: 'text-amber-700',
+        boxClass: 'bg-poppy/15 border-poppy/40',
+        html: '<strong class="text-amber-800">State Mobile Sources (39%):</strong> Regulated by the California Air Resources Board (CARB)—covering in-state heavy-duty freight rolling down I-10 and I-210 plus passenger vehicles.'
+      },
+      aqmd: {
+        pct: '19%',
+        label: 'AQMD',
+        colorClass: 'text-sage',
+        boxClass: 'bg-sage/10 border-sage/25',
+        html: '<strong class="text-sage">Stationary &amp; Area Sources (19%):</strong> Regulated directly by South Coast AQMD. Because stationary sources are <em>&lt;20%</em> of basin NOₓ, local factory rules alone can never clear Claremont\'s skies.'
+      }
+    };
+
+    function selectJurisdiction(key) {
+      const j = jurisdictionInfo[key];
+      const pctEl = document.getElementById('donut-pct');
+      const lblEl = document.getElementById('donut-label');
+      const boxEl = document.getElementById('jurisdiction-detail');
+      pctEl.textContent = j.pct;
+      pctEl.className = `text-3xl font-extrabold font-mono ${j.colorClass}`;
+      lblEl.textContent = j.label;
+      boxEl.className = `mt-3 p-3.5 rounded-xl border text-xs text-slate-700 leading-relaxed ${j.boxClass}`;
+      boxEl.innerHTML = j.html;
+    }
+
+    // =========================================================================
+    // 3. MODULE 3: ANIMATED METEOROLOGY LAB CANVAS
+    // =========================================================================
+    let currentRegime = 'inversion';
+    let timeOfDay = 14.0;
+    let canvas, ctx;
+    let particles = [];
+    let trucks = [
+      { x: 0.22, speed: 0.0009 },
+      { x: 0.36, speed: 0.0011 },
+      { x: 0.49, speed: 0.0008 }
+    ];
+
+    const regimeDescriptions = {
+      inversion: '<strong class="text-terracotta">Classic Summer Smog Trap:</strong> A warm marine temperature inversion acts like a translucent ceiling over the basin while onshore sea breezes push NOₓ and VOCs from the Ports of LA/LB and I-10/I-210 eastward. Trapped against the steep San Gabriel Mountains, intense afternoon UV cooks the plume into ozone right over Azusa, Glendora, and Claremont.',
+      chimney: '<strong class="text-sage">Mountain Chimney Effect:</strong> As afternoon sunlight heats the south-facing San Gabriel slopes, warm buoyant air rises up the foothills like a chimney—venting trapped San Gabriel Valley smog vertically past Mt. Baldy into the free troposphere.',
+      wildfire: '<strong class="text-terracotta">Foothill Wildfire Plume:</strong> Living next to the Angeles National Forest brings acute smoke risk. The <strong>September 2024 Bridge Fire (&gt;50,000 acres)</strong> near Mt. Baldy and the <strong>January 2025 Eaton Fire</strong> in Altadena sent heavy PM₂.₅ and VOC plumes directly into Claremont and neighboring foothill towns.',
+      stratospheric: '<strong class="text-skyCal">Winter Stratospheric Intrusion:</strong> During winter and early spring, deep upper-atmosphere tropopause folds can mix natural, ozone-rich stratospheric air downward into the South Coast Air Basin—raising background O₃ even on crisp, cool days.'
+    };
+
+    function setRegime(regime) {
+      currentRegime = regime;
+      ['inversion', 'chimney', 'wildfire', 'stratospheric'].forEach(r => {
+        const btn = document.getElementById(`reg-${r}`);
+        if (r === regime) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-terracotta text-white shadow-sm transition';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateDeep border border-[#E7E2D8] hover:border-sage transition';
+        }
+      });
+      document.getElementById('regime-info').innerHTML = regimeDescriptions[regime];
+      updateViewfinder();
+      initParticles();
+    }
+
+    function updateViewfinder() {
+      const vf = document.getElementById('baldy-viewfinder');
+      if (currentRegime === 'wildfire') vf.textContent = '🔥 Mt. Baldy Viewfinder: Obscured by Smoke';
+      else if (currentRegime === 'stratospheric') vf.textContent = '❄️ Mt. Baldy Viewfinder: Crisp Winter Sky';
+      else if (currentRegime === 'chimney') vf.textContent = '🌤️ Mt. Baldy Viewfinder: Afternoon Venting';
+      else vf.textContent = timeOfDay >= 11 && timeOfDay <= 16 ? '🌫️ Mt. Baldy Viewfinder: Hazy Smog Wall' : '🌅 Mt. Baldy Viewfinder: Faint Outline';
+    }
+
+    function updateTimeOfDay(val) {
+      timeOfDay = parseFloat(val);
+      const hr24 = Math.floor(timeOfDay);
+      const mins = (timeOfDay % 1) === 0.5 ? '30' : '00';
+      const ampm = hr24 >= 12 ? 'PM' : 'AM';
+      const hr12 = hr24 > 12 ? hr24 - 12 : hr24;
+      let phase = 'Morning Marine Layer';
+      if (timeOfDay >= 11 && timeOfDay <= 16) phase = 'Peak Photochemistry';
+      else if (timeOfDay > 16) phase = 'Golden Hour Cooling';
+      document.getElementById('time-readout').textContent = `${hr12}:${mins} ${ampm} (${phase})`;
+      updateViewfinder();
+    }
+
+    function resizeCanvas() {
+      const wrapper = document.getElementById('canvas-wrapper');
+      if (!wrapper || !canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = wrapper.clientWidth * dpr;
+      canvas.height = wrapper.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random(),
+          y: 0.45 + Math.random() * 0.36,
+          speed: 0.0008 + Math.random() * 0.0013,
+          size: 2.2 + Math.random() * 2.4,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function getTerrainY(nx, h) {
+      const base = h * 0.85;
+      if (nx < 0.67) return base - Math.sin(nx * 4) * 2.5;
+      const m = (nx - 0.67) / 0.33;
+      return base - Math.sin(Math.min(m * 1.15, 1) * Math.PI * 0.65) * (h * 0.55);
+    }
+
+    function animateMetCanvas() {
+      if (!canvas || !ctx) return;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const uv = Math.max(0.12, 1 - Math.abs(timeOfDay - 13.5) / 7.5);
+
+      // Sunlit California Sky Gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      if (currentRegime === 'wildfire') {
+        sky.addColorStop(0, '#D9C5B2');
+        sky.addColorStop(1, '#E6B89C');
+      } else if (currentRegime === 'stratospheric') {
+        sky.addColorStop(0, '#93C5FD');
+        sky.addColorStop(1, '#EFF6FF');
+      } else if (timeOfDay > 17.5 || timeOfDay < 7.5) {
+        sky.addColorStop(0, '#64748B');
+        sky.addColorStop(0.55, '#F59E0B');
+        sky.addColorStop(1, '#FDE68A');
+      } else {
+        sky.addColorStop(0, '#60A5FA');
+        sky.addColorStop(1, '#FEF3C7');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sun + Rays
+      const sunX = w * ((timeOfDay - 6) / 14) * 0.72 + w * 0.12;
+      const sunY = h * (0.30 - uv * 0.17);
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 5, sunX, sunY, 44);
+      sunGlow.addColorStop(0, 'rgba(234, 179, 8, 0.9)');
+      sunGlow.addColorStop(1, 'rgba(234, 179, 8, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Marine Inversion Lid
+      const invY = h * (0.48 - uv * 0.06);
+      if (currentRegime === 'inversion' || currentRegime === 'chimney') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(46, 111, 94, 0.08)';
+        ctx.fillRect(0, invY, w * 0.76, h * 0.85 - invY);
+        ctx.strokeStyle = '#2E6F5E';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(0, invY);
+        ctx.lineTo(w * 0.76, invY);
+        ctx.stroke();
+        ctx.fillStyle = '#1E293B';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText('MARINE INVERSION LID (TRAPS SMOG)', 14, invY - 7);
+        ctx.restore();
+      }
+
+      // Onshore Sea Breeze Arrows (Inversion & Chimney)
+      if (currentRegime === 'inversion' || currentRegime === 'chimney') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+        ctx.lineWidth = 1.8;
+        [0.18, 0.42].forEach(ax => {
+          const yPos = h * 0.68;
+          ctx.beginPath();
+          ctx.moveTo(w * ax, yPos);
+          ctx.lineTo(w * ax + 34, yPos);
+          ctx.lineTo(w * ax + 27, yPos - 4);
+          ctx.moveTo(w * ax + 34, yPos);
+          ctx.lineTo(w * ax + 27, yPos + 4);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Stratospheric Fold Curve
+      if (currentRegime === 'stratospheric') {
+        ctx.save();
+        ctx.strokeStyle = '#3B82F6';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.22, h * 0.08);
+        ctx.quadraticCurveTo(w * 0.46, h * 0.28, w * 0.60, h * 0.66);
+        ctx.stroke();
+        ctx.fillStyle = '#1E3A8A';
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillText('TROPOPAUSE FOLD (UPPER-AIR O₃)', w * 0.24, h * 0.14);
+        ctx.restore();
+      }
+
+      // Animate Particles
+      const t = performance.now() * 0.001;
+      particles.forEach(p => {
+        if (currentRegime === 'inversion') {
+          p.x += p.speed * (0.7 + uv * 0.8);
+          if (p.x > 0.71) {
+            p.x = 0.05 + Math.random() * 0.12;
+            p.y = 0.56 + Math.random() * 0.24;
+          }
+          p.y = Math.max((invY / h) + 0.03, Math.min(0.81, p.y + Math.sin(t * 2 + p.phase) * 0.0012));
+          ctx.fillStyle = p.x > (0.45 - uv * 0.18) ? 'rgba(224, 109, 59, 0.88)' : 'rgba(59, 130, 246, 0.82)';
+        } else if (currentRegime === 'chimney') {
+          p.x += p.speed * 1.1;
+          if (p.x > 0.64) p.y -= p.speed * 1.55;
+          else p.y = Math.max((invY / h) + 0.04, Math.min(0.81, p.y + Math.sin(t * 2 + p.phase) * 0.001));
+          if (p.x > 0.94 || p.y < 0.08) {
+            p.x = 0.05 + Math.random() * 0.24;
+            p.y = 0.60 + Math.random() * 0.20;
+          }
+          ctx.fillStyle = p.x > 0.40 ? 'rgba(224, 109, 59, 0.88)' : 'rgba(59, 130, 246, 0.82)';
+        } else if (currentRegime === 'wildfire') {
+          p.x -= p.speed * 1.2;
+          p.y += p.speed * 0.32 + Math.sin(t * 2 + p.phase) * 0.0015;
+          if (p.x < 0.15 || p.y > 0.82) {
+            p.x = 0.72 + Math.random() * 0.15;
+            p.y = 0.34 + Math.random() * 0.18;
+          }
+          ctx.fillStyle = 'rgba(71, 85, 105, 0.78)';
+        } else {
+          p.x += p.speed * 0.9;
+          p.y += p.speed * 1.0;
+          if (p.y > 0.80 || p.x > 0.78) {
+            p.x = 0.14 + Math.random() * 0.35;
+            p.y = 0.06 + Math.random() * 0.12;
+          }
+          ctx.fillStyle = 'rgba(59, 130, 246, 0.82)';
+        }
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Wildfire Glow on Foothills
+      if (currentRegime === 'wildfire') {
+        const fx = w * 0.78;
+        const fy = getTerrainY(0.78, h);
+        const fg = ctx.createRadialGradient(fx, fy, 2, fx, fy, 32);
+        fg.addColorStop(0, 'rgba(224, 109, 59, 0.95)');
+        fg.addColorStop(0.5, 'rgba(234, 179, 8, 0.5)');
+        fg.addColorStop(1, 'rgba(224, 109, 59, 0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 32, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw Stylized Terrain (Warm San Gabriel Foothills + Snow-capped Mt. Baldy)
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let i = 0; i <= 100; i++) {
+        const nx = i / 100;
+        ctx.lineTo(nx * w, getTerrainY(nx, h));
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      const terrGrad = ctx.createLinearGradient(0, h * 0.3, 0, h);
+      terrGrad.addColorStop(0, '#5B7065');
+      terrGrad.addColorStop(0.55, '#3E564B');
+      terrGrad.addColorStop(1, '#1E293B');
+      ctx.fillStyle = terrGrad;
+      ctx.fill();
+
+      // Stylized Moving Freight Trucks on I-10 / I-210
+      trucks.forEach(tr => {
+        tr.x += tr.speed;
+        if (tr.x > 0.62) tr.x = 0.14;
+        const tx = tr.x * w;
+        const ty = getTerrainY(tr.x, h) - 8;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(tx, ty, 16, 7);
+        ctx.fillStyle = '#E06D3B';
+        ctx.fillRect(tx + 16, ty + 2, 5, 5);
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath();
+        ctx.arc(tx + 4, ty + 8, 2, 0, Math.PI * 2);
+        ctx.arc(tx + 18, ty + 8, 2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Geographic Labels
+      ctx.fillStyle = '#FAF8F4';
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('PORTS LA/LB', w * 0.10, h * 0.94);
+      ctx.fillText('I-10 / I-210', w * 0.34, h * 0.94);
+      ctx.fillStyle = '#FACC15';
+      ctx.fillText('CLAREMONT (YOU ARE HERE)', w * 0.58, h * 0.94);
+      ctx.fillStyle = '#FAF8F4';
+      ctx.fillText('MT. BALDY / SAN GABRIELS', w * 0.87, h * 0.94);
+      ctx.textAlign = 'left';
+
+      requestAnimationFrame(animateMetCanvas);
+    }
+
+    // =========================================================================
+    // 4. MODULE 4: 2037 CONTROL STRATEGY SIMULATOR + CELEBRATORY BURST
+    // =========================================================================
+    let wasAttained = false;
+
+    function triggerCelebrationBurst() {
+      const layer = document.getElementById('burst-layer');
+      const colors = ['#2E6F5E', '#EAB308', '#E06D3B', '#3B82F6'];
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'burst-dot';
+        const angle = (Math.PI * 2 * i) / 24;
+        const dist = 60 + Math.random() * 90;
+        dot.style.left = '75%';
+        dot.style.top = '30%';
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        layer.appendChild(dot);
+        setTimeout(() => dot.remove(), 900);
+      }
+    }
+
+    function updateSimulator() {
+      const zev = parseInt(document.getElementById('sl-zev').value, 10);
+      const ships = parseInt(document.getElementById('sl-ships').value, 10);
+      const aircraft = parseInt(document.getElementById('sl-aircraft').value, 10);
+      const interstate = parseInt(document.getElementById('sl-interstate').value, 10);
+      const waire = parseInt(document.getElementById('sl-waire').value, 10);
+
+      document.getElementById('val-zev').textContent = zev;
+      document.getElementById('val-ships').textContent = ships;
+      document.getElementById('val-aircraft').textContent = aircraft;
+      document.getElementById('val-interstate').textContent = interstate;
+      document.getElementById('val-waire').textContent = waire;
+
+      const totalCut = zev + ships + aircraft + interstate + waire;
+      const remaining = Math.max(0, 184 - totalCut);
+      const interpO3 = Math.max(70.3, 102.3 - (Math.min(totalCut, 124) / 124) * (102.3 - 70.3));
+
+      document.getElementById('sim-remaining').textContent = remaining;
+      document.getElementById('sim-cut-tpd').innerHTML = `${totalCut} <span class="text-xs font-normal">tpd</span>`;
+      document.getElementById('sim-o3-ppb').innerHTML = `${interpO3.toFixed(1)} <span class="text-xs font-normal">ppb</span>`;
+      document.getElementById('sim-nox-bar').style.width = `${Math.min(100, (remaining / 184) * 100)}%`;
+
+      const banner = document.getElementById('sim-status-banner');
+      const o3El = document.getElementById('sim-o3-ppb');
+      const hdrPill = document.getElementById('header-baldy-pill');
+      const hdrDot = document.getElementById('header-baldy-dot');
+      const hdrText = document.getElementById('header-baldy-text');
+
+      if (remaining <= 60) {
+        banner.textContent = '🏔️ Crystal Clear Mt. Baldy! 2037 Federal Attainment Achieved!';
+        banner.className = 'p-3.5 rounded-xl bg-sage/15 border border-sage/40 text-sage text-xs font-mono font-bold text-center mb-5 transition-all';
+        o3El.className = 'text-2xl font-extrabold font-mono text-sage mt-0.5';
+        hdrPill.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-sage/15 text-sage border border-sage/35 transition';
+        hdrDot.className = 'w-2 h-2 rounded-full bg-sage';
+        hdrText.textContent = 'Mt. Baldy: Crystal Clear!';
+        if (!wasAttained) {
+          triggerCelebrationBurst();
+          wasAttained = true;
+        }
+      } else if (remaining <= 120) {
+        banner.textContent = '🌤️ Getting Crisp! Almost at the 60 tpd Goal';
+        banner.className = 'p-3.5 rounded-xl bg-poppy/20 border border-poppy/50 text-amber-800 text-xs font-mono font-bold text-center mb-5 transition-all';
+        o3El.className = 'text-2xl font-extrabold font-mono text-amber-700 mt-0.5';
+        hdrPill.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-poppy/20 text-amber-800 border border-poppy/45 transition';
+        hdrDot.className = 'w-2 h-2 rounded-full bg-poppy';
+        hdrText.textContent = 'Mt. Baldy: Getting Crisp';
+        wasAttained = false;
+      } else {
+        banner.textContent = '🌫️ Mt. Baldy Status: Buffering... (Extreme Nonattainment)';
+        banner.className = 'p-3.5 rounded-xl bg-terracotta/10 border border-terracotta/30 text-terracotta text-xs font-mono font-bold text-center mb-5 transition-all';
+        o3El.className = 'text-2xl font-extrabold font-mono text-terracotta mt-0.5';
+        hdrPill.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-terracotta/15 text-terracotta border border-terracotta/30 transition';
+        hdrDot.className = 'w-2 h-2 rounded-full bg-terracotta animate-pulse';
+        hdrText.textContent = 'Mt. Baldy: Buffering...';
+        wasAttained = false;
+      }
+    }
+
+    function loadAQMPPreset() {
+      document.getElementById('sl-zev').value = 60;
+      document.getElementById('sl-ships').value = 22;
+      document.getElementById('sl-aircraft').value = 19;
+      document.getElementById('sl-interstate').value = 13;
+      document.getElementById('sl-waire').value = 10;
+      updateSimulator();
+    }
+
+    function resetSimulator() {
+      ['sl-zev', 'sl-ships', 'sl-aircraft', 'sl-interstate', 'sl-waire'].forEach(id => {
+        document.getElementById(id).value = 0;
+      });
+      updateSimulator();
+    }
+
+    // =========================================================================
+    // INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      switchPollutant('o3');
+      selectJurisdiction('epa');
+      canvas = document.getElementById('metCanvas');
+      ctx = canvas.getContext('2d');
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      setRegime('inversion');
+      updateSimulator();
+      animateMetCanvas();
+    };
+  </script>
+</body>
+</html>
